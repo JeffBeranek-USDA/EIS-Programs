@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_subset_prism_tables",
+  "source_file": "Subset prism tables.sas",
+  "source_blob_sha": "d9f3224121a462472818afa8f2afe4c28abe32c2",
+  "source_commit": "1d6b5d54ccbe4bfeab9c16eeedcabb78ea2b55af",
+  "notes": "Subset prism tables.sas with the two ODBC libnames pointed at local mock tables (created in autoexec.sas) and the embedded password replaced by a placeholder; the DATA steps are unchanged."
+}
