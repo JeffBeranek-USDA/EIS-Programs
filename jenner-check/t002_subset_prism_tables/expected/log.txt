@@ -1,0 +1,529 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          /* mock stand-ins for the PRISM tables the script subsets (no database is reachable) */
+4          libname mock '.';
+NOTE: Library MOCK assigned path=..
+5          data work.seed;
+6            length Array_name $8 User_id $8;
+7            input Survey_key Item_code Module_number Flag_number Document_number Array_name $ User_id $;
+8            datalines;
+17         ;
+18         run;
+NOTE: DATA WORK.SEED
+
+NOTE: Processing inline DATALINES (8 lines)
+
+NOTE: The data set WORK.SEED has 8 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+19         %macro mk(t);
+20           data mock.&t; set work.seed; run;
+21         %mend;
+22         %mk(Varname_section) %mk(Var_name) %mk(Module) %mk(Categorical)
+23         %mk(Questionnaire_section) %mk(Questionnaire) %mk(Questionnaire_state)
+24         %mk(Edit_name) %mk(Edit_parm) %mk(Flag_definition) %mk(Flag_varname)
+25         %mk(DLT_definition) %mk(DLT_rule) %mk(Array_definition) %mk(Test_deck)
+26         %mk(PRD_rule) %mk(PRD_rule_detail_item) %mk(System_info) %mk(User_access)
+27           %let password='XXXXXXXX';
+28
+29          * libname prism3d  sybase  server=SSB_DEV database=prism3_dev
+30                                   user=beraje schema='dbo' password=XXXXXXXX;
+31
+32         libname prism3d '.';
+NOTE: DATA MOCK.VARNAME_SECTION
+
+
+NOTE: There were 8 observations read from the data set WORK.SEED.
+NOTE: The data set MOCK.VARNAME_SECTION has 8 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA MOCK.VAR_NAME
+
+
+NOTE: There were 8 observations read from the data set WORK.SEED.
+NOTE: The data set MOCK.VAR_NAME has 8 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA MOCK.MODULE
+
+
+NOTE: There were 8 observations read from the data set WORK.SEED.
+NOTE: The data set MOCK.MODULE has 8 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA MOCK.CATEGORICAL
+
+
+NOTE: There were 8 observations read from the data set WORK.SEED.
+NOTE: The data set MOCK.CATEGORICAL has 8 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA MOCK.QUESTIONNAIRE_SECTION
+
+
+NOTE: There were 8 observations read from the data set WORK.SEED.
+NOTE: The data set MOCK.QUESTIONNAIRE_SECTION has 8 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA MOCK.QUESTIONNAIRE
+
+
+NOTE: There were 8 observations read from the data set WORK.SEED.
+NOTE: The data set MOCK.QUESTIONNAIRE has 8 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA MOCK.QUESTIONNAIRE_STATE
+
+
+NOTE: There were 8 observations read from the data set WORK.SEED.
+NOTE: The data set MOCK.QUESTIONNAIRE_STATE has 8 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA MOCK.EDIT_NAME
+
+
+NOTE: There were 8 observations read from the data set WORK.SEED.
+NOTE: The data set MOCK.EDIT_NAME has 8 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA MOCK.EDIT_PARM
+
+
+NOTE: There were 8 observations read from the data set WORK.SEED.
+NOTE: The data set MOCK.EDIT_PARM has 8 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA MOCK.FLAG_DEFINITION
+
+
+NOTE: There were 8 observations read from the data set WORK.SEED.
+NOTE: The data set MOCK.FLAG_DEFINITION has 8 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA MOCK.FLAG_VARNAME
+
+
+NOTE: There were 8 observations read from the data set WORK.SEED.
+NOTE: The data set MOCK.FLAG_VARNAME has 8 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA MOCK.DLT_DEFINITION
+
+
+NOTE: There were 8 observations read from the data set WORK.SEED.
+NOTE: The data set MOCK.DLT_DEFINITION has 8 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA MOCK.DLT_RULE
+
+
+NOTE: There were 8 observations read from the data set WORK.SEED.
+NOTE: The data set MOCK.DLT_RULE has 8 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA MOCK.ARRAY_DEFINITION
+
+
+NOTE: There were 8 observations read from the data set WORK.SEED.
+NOTE: The data set MOCK.ARRAY_DEFINITION has 8 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA MOCK.TEST_DECK
+
+
+NOTE: There were 8 observations read from the data set WORK.SEED.
+NOTE: The data set MOCK.TEST_DECK has 8 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA MOCK.PRD_RULE
+
+
+NOTE: There were 8 observations read from the data set WORK.SEED.
+NOTE: The data set MOCK.PRD_RULE has 8 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA MOCK.PRD_RULE_DETAIL_ITEM
+
+
+NOTE: There were 8 observations read from the data set WORK.SEED.
+NOTE: The data set MOCK.PRD_RULE_DETAIL_ITEM has 8 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA MOCK.SYSTEM_INFO
+
+
+NOTE: There were 8 observations read from the data set WORK.SEED.
+NOTE: The data set MOCK.SYSTEM_INFO has 8 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA MOCK.USER_ACCESS
+
+
+NOTE: There were 8 observations read from the data set WORK.SEED.
+NOTE: The data set MOCK.USER_ACCESS has 8 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: Library PRISM3D assigned path=..
+33
+34         libname prism3p '.';
+NOTE: Library PRISM3P assigned path=..
+35
+36
+37         %let tablenam=Varname_section;
+38
+39         data t&tablenam;
+40          set prism3d.&tablenam(where =(Survey_key=172 and Item_code=9919  ));
+41         run;
+NOTE: DATA WORK.TVARNAME_SECTION
+
+
+NOTE: There were 1 observations read from the data set PRISM3D.VARNAME_SECTION.
+      WHERE (Survey_key=172) and (Item_code=9919);
+NOTE: The data set WORK.TVARNAME_SECTION has 1 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+42         %let tablenam=Var_name;
+43
+44         data t&tablenam;
+45          set prism3p.&tablenam(where =(Survey_key=166 ));
+46         Survey_key=175;
+47         run;
+NOTE: DATA WORK.TVAR_NAME
+
+
+NOTE: There were 1 observations read from the data set PRISM3P.VAR_NAME.
+      WHERE Survey_key=166;
+NOTE: The data set WORK.TVAR_NAME has 1 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+48
+49         %let tablenam=Module;
+50
+51         data t&tablenam;
+52          set prism3p.&tablenam(where =(Survey_key=166 ));
+53         Survey_key=175;
+54         run;
+NOTE: DATA WORK.TMODULE
+
+
+NOTE: There were 1 observations read from the data set PRISM3P.MODULE.
+      WHERE Survey_key=166;
+NOTE: The data set WORK.TMODULE has 1 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+55
+56         %let tablenam=Categorical;
+57         data t&tablenam;
+58          set prism3p.&tablenam(where =(Survey_key=166 ));
+59         Survey_key=175;
+60         run;
+NOTE: DATA WORK.TCATEGORICAL
+
+
+NOTE: There were 1 observations read from the data set PRISM3P.CATEGORICAL.
+      WHERE Survey_key=166;
+NOTE: The data set WORK.TCATEGORICAL has 1 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+61
+62         %let tablenam=Questionnaire_section;
+63
+64         data t&tablenam;
+65          set prism3p.&tablenam(where =(Survey_key=166 ));
+66         Survey_key=175;
+67         run;
+NOTE: DATA WORK.TQUESTIONNAIRE_SECTION
+
+
+NOTE: There were 1 observations read from the data set PRISM3P.QUESTIONNAIRE_SECTION.
+      WHERE Survey_key=166;
+NOTE: The data set WORK.TQUESTIONNAIRE_SECTION has 1 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+68
+69         %let tablenam=Questionnaire;
+70
+71         data t&tablenam;
+72          set prism3p.&tablenam(where =(Survey_key=166 ));
+73         Survey_key=175;
+74         run;
+NOTE: DATA WORK.TQUESTIONNAIRE
+
+
+NOTE: There were 1 observations read from the data set PRISM3P.QUESTIONNAIRE.
+      WHERE Survey_key=166;
+NOTE: The data set WORK.TQUESTIONNAIRE has 1 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+75
+76         %let tablenam=Questionnaire_state;
+77
+78         data t&tablenam;
+79          set prism3p.&tablenam(where =(Survey_key=166 ));
+80         Survey_key=175;
+81         run;
+NOTE: DATA WORK.TQUESTIONNAIRE_STATE
+
+
+NOTE: There were 1 observations read from the data set PRISM3P.QUESTIONNAIRE_STATE.
+      WHERE Survey_key=166;
+NOTE: The data set WORK.TQUESTIONNAIRE_STATE has 1 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+82
+83         %let tablenam=Edit_name;
+84         data t&tablenam;
+85          set prism3p.&tablenam(where =(Survey_key=152 ));
+86          Survey_key=166;
+87         run;
+NOTE: DATA WORK.TEDIT_NAME
+
+
+NOTE: There were 1 observations read from the data set PRISM3P.EDIT_NAME.
+      WHERE Survey_key=152;
+NOTE: The data set WORK.TEDIT_NAME has 1 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+88
+89         %let tablenam=Edit_parm;
+90         data t&tablenam;
+91          set prism3p.&tablenam(where =(Survey_key=152 ));
+92          Survey_key=166;
+93         run;
+NOTE: DATA WORK.TEDIT_PARM
+
+
+NOTE: There were 1 observations read from the data set PRISM3P.EDIT_PARM.
+      WHERE Survey_key=152;
+NOTE: The data set WORK.TEDIT_PARM has 1 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+94         %let tablenam=Flag_definition;
+95         data t&tablenam;
+96          set prism3p.&tablenam(where =(Survey_key=163 and Module_number=20 and Flag_number=1 ));
+97          Survey_key=165;
+98         run;
+NOTE: DATA WORK.TFLAG_DEFINITION
+
+
+NOTE: There were 1 observations read from the data set PRISM3P.FLAG_DEFINITION.
+      WHERE (Survey_key=163) and (Module_number=20) and (Flag_number=1);
+NOTE: The data set WORK.TFLAG_DEFINITION has 1 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+99         %let tablenam=Flag_varname;
+100        data t&tablenam;
+101         set prism3p.&tablenam(where =(Survey_key=163 and Module_number=20 and Flag_number=1 ));
+102         Survey_key=165;
+103
+104        run;
+NOTE: DATA WORK.TFLAG_VARNAME
+
+
+NOTE: There were 1 observations read from the data set PRISM3P.FLAG_VARNAME.
+      WHERE (Survey_key=163) and (Module_number=20) and (Flag_number=1);
+NOTE: The data set WORK.TFLAG_VARNAME has 1 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+105        %let tablenam=DLT_definition;
+106        data t&tablenam;
+107         set prism3p.&tablenam(where =(Survey_key=163 and Module_number=20 and Document_number=1 ));
+108         Document_number=1;
+109         Survey_key=165;
+110         run;
+NOTE: DATA WORK.TDLT_DEFINITION
+
+
+NOTE: There were 1 observations read from the data set PRISM3P.DLT_DEFINITION.
+      WHERE (Survey_key=163) and (Module_number=20) and (Document_number=1);
+NOTE: The data set WORK.TDLT_DEFINITION has 1 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+111        %let tablenam=DLT_rule;
+112        data t&tablenam;
+113         set prism3d.&tablenam(where =(Survey_key=163 and Module_number=405));
+114
+115        run;
+NOTE: DATA WORK.TDLT_RULE
+
+
+NOTE: There were 1 observations read from the data set PRISM3D.DLT_RULE.
+      WHERE (Survey_key=163) and (Module_number=405);
+NOTE: The data set WORK.TDLT_RULE has 1 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+116        %let tablenam=Array_definition;
+117        data t&tablenam;
+118         set prism3p.&tablenam(where =(Survey_key in(163) and Array_name in ('LVSKPRDV','LVSKCURV')));
+119         Survey_key=165;run;
+NOTE: DATA WORK.TARRAY_DEFINITION
+
+
+NOTE: There were 2 observations read from the data set PRISM3P.ARRAY_DEFINITION.
+      WHERE Survey_key in (163) and Array_name in ('LVSKPRDV', 'LVSKCURV');
+NOTE: The data set WORK.TARRAY_DEFINITION has 2 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+120        /*
+121        %let tablenam=Master_varname;
+122        data t&tablenam;
+123         set prism3d.&tablenam(
+124                               where=( Master_varname in ('MDCXTLVC','MDINTLVC','MDITTLVC','MDRXTLVC')));
+125        run;
+126        */
+127        %let tablenam=Test_deck;
+128        data t&tablenam;
+129         set prism3d.&tablenam( where =(Survey_key=138 and Module_number in (20,770,771,775)));
+130         Survey_key=159;
+131
+132        run;
+NOTE: DATA WORK.TTEST_DECK
+
+
+NOTE: There were 2 observations read from the data set PRISM3D.TEST_DECK.
+      WHERE (Survey_key=138) and Module_number in (20, 770, 771, 775);
+NOTE: The data set WORK.TTEST_DECK has 2 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+133
+134
+135
+136        %let tablenam=PRD_rule;
+137
+138        data t&tablenam;
+139         set prism3p.&tablenam(
+140                               where=( Survey_key= 166)
+141                               );
+142        					    Survey_key=175;
+143        run;
+NOTE: DATA WORK.TPRD_RULE
+
+
+NOTE: There were 1 observations read from the data set PRISM3P.PRD_RULE.
+      WHERE Survey_key=166;
+NOTE: The data set WORK.TPRD_RULE has 1 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+144        %let tablenam=PRD_rule_detail_item;
+145
+146        data t&tablenam;
+147         set prism3p.&tablenam(
+148                               where=( Survey_key= 166)
+149                               );
+150        					    Survey_key=175;
+151
+152        run;
+NOTE: DATA WORK.TPRD_RULE_DETAIL_ITEM
+
+
+NOTE: There were 1 observations read from the data set PRISM3P.PRD_RULE_DETAIL_ITEM.
+      WHERE Survey_key=166;
+NOTE: The data set WORK.TPRD_RULE_DETAIL_ITEM has 1 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+153        */
+154        %let tablenam=System_info;
+155
+156        data t&tablenam;
+157         set prism3d.&tablenam(where =(Survey_key=146));
+158         Survey_key=153;
+159
+160        run;
+NOTE: DATA WORK.TSYSTEM_INFO
+
+
+NOTE: There were 1 observations read from the data set PRISM3D.SYSTEM_INFO.
+      WHERE Survey_key=146;
+NOTE: The data set WORK.TSYSTEM_INFO has 1 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+161        %let tablenam=User_access;
+162
+163        data t&tablenam;
+164         set prism3p.&tablenam(where =(Survey_key=163));
+165         Survey_key=168;if user_id in ('andeed','bailje','apodma') then delete;
+166
+167        run;
+NOTE: DATA WORK.TUSER_ACCESS
+
+
+NOTE: There were 2 observations read from the data set PRISM3P.USER_ACCESS.
+      WHERE Survey_key=163;
+NOTE: The data set WORK.TUSER_ACCESS has 1 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+168
+169        /*
+170        %let tablenam=Code_description;
+171
+172        data t&tablenam;
+173         set prism3p.&tablenam(
+174                               where=( Survey_key= 96)
+175                               );Survey_key=110;
+176
+177        run;
+178        %let tablenam=Code_description;
+179
+180        data t&tablenam;
+181         set prism3p.&tablenam(
+182                               where=( Survey_key= 96)
+183                               );Survey_key=110;
+184
+185        run;
+186        %let tablenam=CATI_app;
+187
+188        data t&tablenam;
+189         set prism3d.&tablenam(
+190                               where=( Survey_key= 134)
+191                               );Survey_key=143;
+192
+193        run;
+194        %let tablenam=Survey_processing;
+195
+196        data t&tablenam;
+197         set prism3d.&tablenam(
+198                               where=( Survey_key= 134)
+199                               );Survey_key=143;
+200
+201        run;
+202        */
